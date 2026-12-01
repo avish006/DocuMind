@@ -1,0 +1,327 @@
+1
+00:00:00,416 --> 00:00:04,333
+Here’s DocuMind, a document reader with an evidence-aware assistant
+
+2
+00:00:04,333 --> 00:00:07,684
+beside it. In this walkthrough, we’ll run the project,
+
+3
+00:00:07,954 --> 00:00:11,124
+work through a useful report, and inspect the evaluation
+
+4
+00:00:11,124 --> 00:00:16,086
+dashboard. You’ll see text, charts, tables, and a diagram,
+
+5
+00:00:16,524 --> 00:00:19,372
+plus what happens when the PDF cannot support an answer.
+
+6
+00:00:20,683 --> 00:00:22,886
+The quickest way to try it is the live
+
+7
+00:00:22,886 --> 00:00:26,159
+application linked in the README. For a local setup,
+
+8
+00:00:26,507 --> 00:00:30,180
+install Python three point eleven and Git. Clone the
+
+9
+00:00:30,193 --> 00:00:34,793
+DocuMind repository, open its folder, and create a virtual
+
+10
+00:00:34,806 --> 00:00:37,796
+environment. Activate it using the command for your operating
+
+11
+00:00:37,796 --> 00:00:41,739
+system, then install requirements and run python app dot
+
+12
+00:00:41,739 --> 00:00:45,914
+py. Open localhost on port five thousand. The first
+
+13
+00:00:45,979 --> 00:00:49,149
+upload downloads the embedding model, so it can take
+
+14
+00:00:49,162 --> 00:00:52,809
+a little longer. In Settings, enter your Google Gemini
+
+15
+00:00:53,015 --> 00:00:56,816
+API key. I’ve configured the demo key before recording,
+
+16
+00:00:57,216 --> 00:01:00,141
+so it never appears in the footage. The offline
+
+17
+00:01:00,141 --> 00:01:03,582
+evaluation commands use a separate environment variable.
+
+18
+00:01:04,850 --> 00:01:08,008
+Let’s use this short, synthetic harbor report.
+
+19
+00:01:08,008 --> 00:01:12,390
+Upload a PDF using the picker, or drag it onto the reader.
+
+20
+00:01:12,390 --> 00:01:15,457
+The document stays on the left, with chat on the right.
+
+21
+00:01:15,457 --> 00:01:18,073
+First, where was the pilot trial held?
+
+22
+00:01:18,073 --> 00:01:21,952
+The answer is Cedar Quay, with a page-one citation.
+
+23
+00:01:21,952 --> 00:01:28,343
+Selecting that citation takes us back to the supporting page, so we can check the answer ourselves.
+
+24
+00:01:29,283 --> 00:01:30,405
+Now for the chart.
+
+25
+00:01:30,405 --> 00:01:32,763
+How many crates did the west dock handle?
+
+26
+00:01:32,763 --> 00:01:38,124
+Those bar values are embedded in an image, rather than the PDF’s extracted text.
+
+27
+00:01:38,124 --> 00:01:45,444
+DocuMind supplies selected page images to the model, then checks the draft against its cited evidence.
+
+28
+00:01:45,444 --> 00:01:48,949
+The answer is forty-two crates, on page two.
+
+29
+00:01:48,949 --> 00:01:55,534
+A comparison question identifies East dock as the highest, at sixty-seven crates.
+
+30
+00:01:55,534 --> 00:02:01,423
+That’s the useful workflow: ask, follow the citation, and inspect the actual chart.
+
+31
+00:02:02,350 --> 00:02:07,879
+The extra pages in this demo document contain a delivery table and a dispatch diagram.
+
+32
+00:02:07,879 --> 00:02:10,083
+Which batch has priority service?
+
+33
+00:02:10,083 --> 00:02:15,830
+The table identifies Batch B, from East dock, with sixty-seven crates.
+
+34
+00:02:15,830 --> 00:02:19,864
+In the workflow, safety inspection comes before loading.
+
+35
+00:02:19,864 --> 00:02:25,019
+The diagram also says a failed inspection sends the batch back for correction.
+
+36
+00:02:25,019 --> 00:02:29,426
+These examples use retrieved text and selected page images.
+
+37
+00:02:29,426 --> 00:02:37,196
+There is no separate spreadsheet parser or dedicated OCR pipeline here, and retrieving the right page remains important.
+
+38
+00:02:38,150 --> 00:02:41,965
+Now ask how many workers unloaded the west dock crates.
+
+39
+00:02:41,965 --> 00:02:45,406
+The report gives crate counts, but no worker count.
+
+40
+00:02:45,406 --> 00:02:50,599
+DocuMind reports insufficient evidence instead of inventing a number.
+
+41
+00:02:50,599 --> 00:03:00,020
+Behind the response are strict output schemas, valid-source checks, quote matching, and a verification pass for claim support and question coverage.
+
+42
+00:03:00,020 --> 00:03:06,875
+These checks reduce unsupported answers; they don’t guarantee that every possible mistake will be caught.
+
+43
+00:03:07,817 --> 00:03:12,148
+The workspace is designed for reading as well as asking questions.
+
+44
+00:03:12,148 --> 00:03:19,558
+You can resize the document and chat panes, switch between light and dark themes, and use the starter prompts.
+
+45
+00:03:19,558 --> 00:03:23,591
+Enter sends a question; Shift Enter starts a new line.
+
+46
+00:03:23,591 --> 00:03:27,303
+Useful answers can be copied, or saved as a named note.
+
+47
+00:03:27,303 --> 00:03:30,937
+Let’s save the chart finding, open Notes, and expand it.
+
+48
+00:03:30,937 --> 00:03:37,393
+We can edit its title or content, download one note as text, or export all notes.
+
+49
+00:03:37,393 --> 00:03:39,081
+Notes stay in this browser.
+
+50
+00:03:39,081 --> 00:03:44,674
+Answers also support Markdown and mathematical notation when the response uses them.
+
+51
+00:03:45,617 --> 00:03:49,291
+New PDF replaces the document for this conversation.
+
+52
+00:03:49,291 --> 00:03:51,391
+Here’s a separate orchard report.
+
+53
+00:03:51,391 --> 00:03:57,680
+Asking who led its survey returns Mira Vale, with a citation to the orchard document.
+
+54
+00:03:57,945 --> 00:04:05,420
+The application scopes each upload and its retrieval index separately, so the new answer comes from the selected report.
+
+55
+00:04:06,517 --> 00:04:09,662
+Each upload and question has a trace ID.
+
+56
+00:04:09,662 --> 00:04:13,954
+Open View trace on a response to inspect the actual request.
+
+57
+00:04:14,237 --> 00:04:21,055
+The trace shows retrieval and generation stages, evidence checks, and background evaluation status.
+
+58
+00:04:21,055 --> 00:04:28,014
+Retrieval rows expose cosine similarity, BM twenty-five, and fused ranking scores.
+
+59
+00:04:28,293 --> 00:04:38,745
+Provider rows separate foreground generation and verification from background scoring, with observed tokens, time to first text, and estimated cost.
+
+60
+00:04:39,013 --> 00:04:45,058
+The stored trace leaves out the question, answer, PDF contents, and API key.
+
+61
+00:04:46,150 --> 00:04:49,386
+The dashboard refreshes every five seconds.
+
+62
+00:04:49,670 --> 00:04:59,890
+It shows request volume, requests per minute, success and error rates, average latency, and the fiftieth, ninety-fifth, and ninety-ninth percentiles.
+
+63
+00:04:59,890 --> 00:05:02,880
+Stage timings help locate slow work.
+
+64
+00:05:03,150 --> 00:05:11,734
+You can also inspect retrieval similarity, guardrail and abstention rates, token usage, and estimated cost per settled query.
+
+65
+00:05:11,998 --> 00:05:16,999
+Cost uses published paid-tier list prices, rather than an actual invoice.
+
+66
+00:05:16,999 --> 00:05:24,654
+Time to first token measures the first upstream text chunk; the reader displays the answer after verification.
+
+67
+00:05:24,926 --> 00:05:31,422
+Delivered answers receive background Ragas relevance checks and eligible text-faithfulness checks.
+
+68
+00:05:31,686 --> 00:05:38,143
+Every quality mean shows how many queries were measured, and unavailable measurements remain blank.
+
+69
+00:05:39,250 --> 00:05:42,730
+The latest evaluation is separate from live traffic.
+
+70
+00:05:43,010 --> 00:05:53,256
+It compares the same twelve labeled questions across two synthetic PDFs: four text questions, four chart questions, and four unanswerable ones.
+
+71
+00:05:53,538 --> 00:06:05,317
+The table includes precision and recall at three, ranking quality, context metrics, faithfulness, relevance, correctness, citations, and abstention.
+
+72
+00:06:05,578 --> 00:06:16,095
+The guarded run achieved twelve out of twelve for gold-fact coverage, eight out of eight for citation accuracy, and twelve out of twelve for answer-or-abstain decisions.
+
+73
+00:06:16,370 --> 00:06:21,603
+Ragas factual F one was lower, at fifty-eight point four percent.
+
+74
+00:06:21,603 --> 00:06:28,549
+Both results are retained, because a fact checklist and a model’s claim-level judgment measure different things.
+
+75
+00:06:28,818 --> 00:06:33,883
+Open either evaluation to inspect the individual answers and sample counts.
+
+76
+00:06:34,983 --> 00:06:36,865
+Failures are clickable too.
+
+77
+00:06:36,865 --> 00:06:42,845
+This request deliberately omitted a key, and its trace shows that it stopped during validation.
+
+78
+00:06:42,845 --> 00:06:47,213
+Provider errors retain their own diagnostic and stage spans.
+
+79
+00:06:47,479 --> 00:06:56,874
+For your own experiments, the README shows how to run the regression tests, regenerate both evaluation arms, and score the recorded answers with Ragas.
+
+80
+00:06:57,143 --> 00:07:00,507
+A separate output folder keeps experiments apart.
+
+81
+00:07:00,507 --> 00:07:07,956
+The source, live reader, dashboard, sample documents, and metric definitions are all linked in the README.
+
+82
+00:07:08,223 --> 00:07:14,294
+That’s DocuMind: read the source, check the answer, and inspect the measurements behind it.

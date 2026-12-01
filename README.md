@@ -4,13 +4,21 @@
 
 DocuMind combines a PDF reader with a conversational assistant. It retrieves relevant text and visual pages, generates answers with page citations, and reports insufficient evidence when the document cannot support a response. A live dashboard tracks request performance, guardrail decisions, and RAG quality as users ask questions.
 
-[Live application](https://avish006-documind.hf.space) · [Live dashboard](https://avish006-documind.hf.space/dashboard) · [Latest release](https://github.com/avish006/Rag-Project/releases/latest) · [Evaluation methodology](evals/README.md) · [Metrics reference](docs/metrics.md)
+[Live application](https://avish006-documind.hf.space) · [Live dashboard](https://avish006-documind.hf.space/dashboard) · [Latest release](https://github.com/avish006/DocuMind/releases/latest) · [Evaluation methodology](evals/README.md) · [Metrics reference](docs/metrics.md)
+
+## Video walkthrough
+
+https://github.com/user-attachments/assets/3596896d-c988-4849-b1c7-8abb713250ee
+
+[Download the full-quality video](https://github.com/avish006/DocuMind/releases/download/v1.1.0/documind-walkthrough-hq.mp4) · [Captions](demo/documind-walkthrough.srt) · [Demo PDF](demo/documind-demo.pdf) · [Walkthrough guide](demo/walkthrough-guide.md)
+
+The narrated walkthrough covers local setup, text and visual questions, citations, insufficient evidence, notes, document switching, request traces, live metrics, and the labeled evaluation comparison. It includes chapter markers and a neutral English male neural voice. The four-page demo PDF extends the Harbor sample with a delivery table and workflow diagram; the benchmark fixtures remain separate.
 
 ## Latest release
 
 **v1.1.0 — RAG evaluations and live observability** documents the deployed metrics upgrade: 11 RAG evaluation metrics, 13 operational measurement groups, evidence guardrails, and request-level diagnostics. The reader and chat interface retain their existing layout.
 
-The November 27, 2026 release includes fresh baseline and guarded reports from the same labeled questions, sample counts for every quality average, and definitions of each metric's calculation and limitations. [Release notes](https://github.com/avish006/Rag-Project/releases/tag/v1.1.0)
+The November 27, 2026 release includes fresh baseline and guarded reports from the same labeled questions, sample counts for every quality average, and definitions of each metric's calculation and limitations. [Release notes](https://github.com/avish006/DocuMind/releases/tag/v1.1.0)
 
 ## Features
 
@@ -21,21 +29,59 @@ The November 27, 2026 release includes fresh baseline and guarded reports from t
 - **Live observability** — provides traffic and error rates, latency percentiles, stage timings, provider tokens and estimated cost, guardrail outcomes, quality trends, and clickable OpenTelemetry traces.
 - **Document workspace** — includes a resizable PDF/chat layout, navigation from citations, dark and light themes, Markdown and math rendering, and browser-local notes with export.
 
-## Try the application
+## Run DocuMind
 
-1. Open DocuMind and enter a Google API key through **Settings**.
+### Use the live application
+
+1. Open the [live reader](https://avish006-documind.hf.space/) and enter a Google API key through **Settings**.
 2. Upload a readable PDF of up to **50 MB**.
 3. Ask a question, then select a page citation to inspect its supporting evidence.
 4. Open the chart icon in the header to view the dashboard.
 
 Create or view your key in Google AI Studio. [Google AI Studio](https://aistudio.google.com/apikey)
 
-The included Harbor pilot PDF demonstrates both a figure question and an unanswerable question. [Download the sample PDF](evals/fixtures/harbor.pdf)
+### Run locally
+
+Use **Python 3.11**, Git, and a Google API key with access to the configured model. Internet access is needed for the initial embedding-model download and API requests. Run the following commands with Python 3.11:
+
+```bash
+git clone https://github.com/avish006/DocuMind.git
+cd DocuMind
+python -m venv .venv
+```
+
+Activate the virtual environment using the command for your platform.
+
+| Platform | Command |
+| --- | --- |
+| Windows PowerShell | `.venv\Scripts\Activate.ps1` |
+| Linux or macOS | `source .venv/bin/activate` |
+
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open [the local reader](http://localhost:5000) and enter your API key through **Settings**. The first upload downloads the BGE model unless it is already cached. The dashboard is available at [localhost:5000/dashboard](http://localhost:5000/dashboard).
+
+For container setup, see [Deployment](#deployment). To run regression tests or the paired evaluation, see [Tests and evaluation](#tests-and-evaluation).
+
+## Walk through one useful example
+
+Use the included [Harbor pilot PDF](evals/fixtures/harbor.pdf) to turn a short report and its chart into a verified note.
+
+1. Download the sample and upload it to the reader. Page 1 contains the pilot details; page 2 contains a chart whose values are stored in image pixels.
+2. Ask the questions below. Select **Page 1** or **Page 2** beneath an answer to jump to its cited evidence in the PDF.
 
 | Question | Expected behavior |
 | --- | --- |
+| “Where was the pilot trial held?” | Answers Cedar Quay and cites page 1 |
 | “In Figure 1, how many crates did the west dock handle?” | Answers 42 crates and cites page 2 |
-| “How many workers unloaded those crates?” | Reports insufficient evidence |
+| “How many workers unloaded the west dock crates?” | Reports insufficient evidence because the report does not supply a worker count |
+
+3. Select **Save to Notes** on the chart answer, name it “Harbor throughput,” and open **Notes**. Expand or edit the note, then download it individually or use **Export All** to export your saved notes. Notes are stored in your browser.
+4. Select **View trace** beneath an answer to inspect its request ID, retrieval scores, stage timings, provider usage, and background evaluation status.
+5. Open the [live dashboard](https://avish006-documind.hf.space/dashboard), or the local dashboard if running locally. Operational metrics refresh every five seconds. Eligible Ragas scores appear when background evaluation completes; the labeled baseline/guarded comparison appears under **Latest evaluation**.
 
 ## Architecture
 
@@ -166,35 +212,6 @@ A real local application request verified generation, evidence verification, pro
 
 ## Local development
 
-### Prerequisites
-
-- Python **3.11**
-- Git, including for Ragas' GitPython dependency
-- A Google API key with access to the configured model
-- Internet access for the initial embedding-model download and API requests
-
-### Installation
-
-```bash
-git clone https://github.com/avish006/Rag-Project.git
-cd Rag-Project
-python -m venv .venv
-```
-
-Activate the virtual environment using the command for your platform.
-
-| Platform | Command |
-| --- | --- |
-| Windows PowerShell | `.venv\Scripts\Activate.ps1` |
-| Linux or macOS | `source .venv/bin/activate` |
-
-```bash
-python -m pip install -r requirements.txt
-python app.py
-```
-
-The first upload downloads the BGE model unless it is already cached. Enter your API key through the application's Settings dialog. [Open the local application](http://localhost:5000)
-
 ### Configuration
 
 Set optional server configuration through process environment variables. The evaluation CLI can also load its Google key from an ignored `.env` file.
@@ -232,7 +249,7 @@ The named volume retains local uploads and telemetry across container replacemen
 
 The Hugging Face Space uses a Dockerfile pinned to a public commit from this repository. Generate it with the deployment helper, then commit the output as the Space's root Dockerfile.
 
-For v1.1.0, the deployed application source is pinned to [`2adb589`](https://github.com/avish006/Rag-Project/commit/2adb5890f1f314e7b5a3068ba657df1c1301529d). The release also includes the subsequent README update. [Hugging Face Space](https://huggingface.co/spaces/Avish006/DocuMind)
+For v1.1.0, the deployed application source is pinned to [`2adb589`](https://github.com/avish006/DocuMind/commit/2adb5890f1f314e7b5a3068ba657df1c1301529d). The release also includes the subsequent README update. [Hugging Face Space](https://huggingface.co/spaces/Avish006/DocuMind)
 
 ```bash
 python deploy/space_file.py <full-github-commit-sha>
